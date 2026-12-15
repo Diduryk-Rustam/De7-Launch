@@ -7,6 +7,7 @@ const state = {
   search: '',
   category: '',
   sort: '',
+  onlyReorder: false, // true — у таблиці лише товари, які треба дозамовити
   page: 1,          // поточна сторінка таблиці, рахуємо з 1
   view: 'loading',  // 'loading' | 'error' | 'ready'
   error: null,
@@ -25,6 +26,8 @@ const elements = {
   pagerPages: document.getElementById('pagerPages'),
   totalCount: document.getElementById('totalCount'),
   reorderCount: document.getElementById('reorderCount'),
+  reorderFilter: document.getElementById('reorderFilter'),
+  reorderHint: document.getElementById('reorderHint'),
   stockValue: document.getElementById('stockValue'),
   currencySymbol: document.getElementById('currencySymbol'),
   rateNote: document.getElementById('rateNote'),
@@ -82,7 +85,8 @@ function getVisibleProducts() {
     const matchesName = product.name.toLowerCase().includes(query)
       || translateCatalog('products', product.name).toLowerCase().includes(query);
     const matchesCategory = !state.category || product.categoryName === state.category;
-    return matchesName && matchesCategory;
+    const matchesReorder = !state.onlyReorder || product.needsReorder();
+    return matchesName && matchesCategory && matchesReorder;
   });
 
   const comparators = {
@@ -399,6 +403,7 @@ function renderStatus() {
 
 function setControlsDisabled(disabled) {
   elements.search.disabled = disabled;
+  elements.reorderFilter.disabled = disabled;
   sortDropdown.disabled = disabled;
   for (const chip of elements.chips.querySelectorAll('.chip')) chip.disabled = disabled;
 }
@@ -426,6 +431,22 @@ async function loadProducts() {
   }
 }
 
+/* ---------- Фільтр «треба дозамовити» ---------- */
+
+/** Оранжева плашка з кількістю — це перемикач: показує лише товари на дозамовлення. */
+function updateReorderFilterUI() {
+  elements.reorderFilter.setAttribute('aria-pressed', String(state.onlyReorder));
+  elements.reorderHint.textContent = t(state.onlyReorder ? 'reorderShowAll' : 'reorderShow');
+}
+
+function toggleReorderFilter() {
+  state.onlyReorder = !state.onlyReorder;
+  state.page = 1;
+  updateReorderFilterUI();
+  render();
+  if (state.onlyReorder) scrollToListStart();
+}
+
 /* ---------- Мова й тема ---------- */
 
 function updateLanguageButtons() {
@@ -440,6 +461,7 @@ function changeLanguage(language) {
   updateLanguageButtons();
   updateThemeButton();
   updateCurrencyUI();
+  updateReorderFilterUI();
   sortDropdown.refresh();
   renderStatus();
   if (state.view === 'ready') {
@@ -508,6 +530,7 @@ elements.langButtons.forEach((button) => {
   button.addEventListener('click', () => changeLanguage(button.dataset.lang));
 });
 elements.themeToggle.addEventListener('click', toggleTheme);
+elements.reorderFilter.addEventListener('click', toggleReorderFilter);
 elements.currencyButtons.forEach((button) => {
   button.addEventListener('click', () => changeCurrency(button.dataset.currency));
 });

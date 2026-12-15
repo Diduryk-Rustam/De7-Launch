@@ -67,9 +67,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+html { background: var(--paper); }
+
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
@@ -89,7 +92,13 @@ body {
 /* М'які кольорові плями на тлі, повільно дрейфують */
 .backdrop {
   position: fixed;
-  inset: 0;
+  /* На телефоні, коли ховається адресний рядок, екран стає вищим.
+     lvh — найбільша висота екрана, тож тло завжди покриває його повністю. */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -275,6 +284,33 @@ body {
   background-size: 200% 100%;
   animation: shimmer 6s ease-in-out infinite;
 }
+.metric-toggle {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.metric-toggle:disabled { cursor: default; }
+.metric-toggle .metric-value { transition: transform 0.2s ease, box-shadow 0.25s ease; }
+.metric-toggle:hover:not(:disabled) .metric-value { transform: translateY(-2px); box-shadow: 0 6px 18px -6px var(--signal-2); }
+.metric-toggle:active:not(:disabled) .metric-value { transform: scale(0.96); }
+.metric-toggle[aria-pressed="true"] .metric-value { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--signal-2); }
+.metric-hint {
+  color: var(--ink-faint);
+  font-size: var(--step--1);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+.metric-toggle:disabled .metric-hint { visibility: hidden; }
+.metric-toggle:hover:not(:disabled) .metric-hint,
+.metric-toggle[aria-pressed="true"] .metric-hint { color: var(--signal-2); }
+
 @keyframes shimmer { 0%, 100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
 
 /* ---------- Фільтри ---------- */

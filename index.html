@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=11">
-  <script src="js/theme.js?v=11"></script>
+  <link rel="stylesheet" href="css/styles.css?v=12">
+  <script src="js/theme.js?v=12"></script>
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"></div>
@@ -43,10 +43,11 @@
         <span class="metric-value" id="totalCount">—</span>
         <span class="metric-label" data-i18n="metricTotal">товарів у списку</span>
       </div>
-      <div class="metric metric--signal">
+      <button type="button" class="metric metric--signal metric-toggle" id="reorderFilter" aria-pressed="false" disabled>
         <span class="metric-value" id="reorderCount">—</span>
         <span class="metric-label" data-i18n="metricReorder">треба дозамовити</span>
-      </div>
+        <span class="metric-hint" id="reorderHint" data-i18n="reorderShow">показати лише їх</span>
+      </button>
       <div class="metric">
         <span class="metric-value metric-value--money"><span class="currency" id="currencySymbol">$</span><span id="stockValue">—</span></span>
         <span class="metric-foot">
@@ -109,11 +110,11 @@
     </footer>
   </div>
 
-  <script src="js/i18n.js?v=11"></script>
-  <script src="js/catalog-i18n.js?v=11"></script>
-  <script src="js/product.js?v=11"></script>
-  <script src="js/api.js?v=11"></script>
-  <script src="js/dropdown.js?v=11"></script>
-  <script src="js/app.js?v=11"></script>
+  <script src="js/i18n.js?v=12"></script>
+  <script src="js/catalog-i18n.js?v=12"></script>
+  <script src="js/product.js?v=12"></script>
+  <script src="js/api.js?v=12"></script>
+  <script src="js/dropdown.js?v=12"></script>
+  <script src="js/app.js?v=12"></script>
 </body>
 </html>
