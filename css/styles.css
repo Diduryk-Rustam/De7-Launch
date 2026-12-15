@@ -67,13 +67,14 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Тло задаємо лише на html: якби воно було й на body, body перекрив би
+   кольорові плями .backdrop (у них z-index: -1). */
 html { background: var(--paper); }
 
 body {
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--step-0);
